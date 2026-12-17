@@ -9,6 +9,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+import org.springframework.transaction.annotation.Transactional;
+
 @Service
 public class DepartmentService {
 
@@ -39,9 +41,14 @@ public class DepartmentService {
         return "Department updated successfully";
     }
 
+    @Transactional
     public String delete(UUID id) {
-        if (!departmentRepository.existsById(id)) {
+        Optional<Department> found = departmentRepository.findById(id);
+        if (found.isEmpty()) {
             return "The department with that id does not exist";
+        }
+        if (!found.get().getSupervisors().isEmpty()) {
+            return "That department has supervisors, remove it from them first";
         }
         departmentRepository.deleteById(id);
         return "Department deleted successfully";

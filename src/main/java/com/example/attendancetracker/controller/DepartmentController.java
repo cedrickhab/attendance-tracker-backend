@@ -62,6 +62,8 @@ public class DepartmentController {
         String message = departmentService.delete(id);
         if (message.equals("Department deleted successfully")) {
             return new ResponseEntity<>(message, HttpStatus.OK);
+        } else if (message.equals("That department has supervisors, remove it from them first")) {
+            return new ResponseEntity<>(message, HttpStatus.CONFLICT);
         } else {
             return new ResponseEntity<>(message, HttpStatus.NOT_FOUND);
         }
